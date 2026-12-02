@@ -54,8 +54,10 @@ public class Player : MonoBehaviour
         _rb.linearVelocity = Vector2.ClampMagnitude(_rb.linearVelocity, maxSpeed);
     }
 
-    private void OnCollisionEnter2D()
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        Destroy(gameObject);
+        if (other.gameObject.TryGetComponent<Asteroid>(out _)) {
+            Destroy(gameObject);
+        }
     }
 }
