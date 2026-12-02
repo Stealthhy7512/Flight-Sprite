@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1607861789517417721, guid: 89c38e2c53b7d46f68f1d596ea1a1090, type: 3}
-  m_Color: {r: 0.6222654, g: 0.6226415, b: 0.3260057, a: 1}
+  m_Color: {r: 0.85291415, g: 0.8152813, b: 0.8773585, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -195,6 +195,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7362af00f6fa1400d9e5ade91bdfefab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  asteroidSprites:
+  - {fileID: 1607861789517417721, guid: 89c38e2c53b7d46f68f1d596ea1a1090, type: 3}
+  - {fileID: 3621739095085861641, guid: 32d2a83d4ba894266a01f4f4befe64c0, type: 3}
+  - {fileID: 5234552597742445527, guid: a538a52fc0ae3418697f8c0e667a644c, type: 3}
+  - {fileID: 6533583614449904024, guid: da96d23e6d5a94b1787f2d28810316c4, type: 3}
+  - {fileID: 5318002553284246767, guid: d924ff12d85d94085901a4e527c8bf5f, type: 3}
+  - {fileID: 8168083252350892040, guid: 39bcb442cad83498ba7715d9667b23c4, type: 3}
+  - {fileID: 3874478401964558686, guid: 8a3757d9c830d463cb7733c44afd32de, type: 3}
+  - {fileID: -5107451255126402483, guid: 1ddb38553443244268f85a395c994b18, type: 3}
   minSize: 0.5
   maxSize: 2
   minSpeed: 75
