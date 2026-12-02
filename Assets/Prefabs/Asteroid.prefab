@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5281935339237257057}
   - component: {fileID: 844202004520843304}
   - component: {fileID: -7505989637451484452}
+  - component: {fileID: 4829103746192837465}
   m_Layer: 0
   m_Name: Asteroid
   m_TagString: Untagged
@@ -195,7 +196,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7362af00f6fa1400d9e5ade91bdfefab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  asteroidSprites:
+  colorPalette:
+    serializedVersion: 2
+    key0: {r: 0.48, g: 0.49, b: 0.51, a: 1}
+    key1: {r: 0.66, g: 0.61, b: 0.49, a: 1}
+    key2: {r: 0.56, g: 0.42, b: 0.34, a: 0}
+    key3: {r: 0.62, g: 0.62, b: 0.33, a: 0}
+    key4: {r: 0.75, g: 0.72, b: 0.67, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16384
+    ctime2: 32768
+    ctime3: 49151
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  minSize: 0.5
+  maxSize: 2
+  minSpeed: 75
+  maxSpeed: 500
+  maxSpinSpeed: 10
+--- !u!114 &4829103746192837465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8865741550491494378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2013c1dc316214735887aceca1de609a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomSprite
+  sprites:
   - {fileID: 1607861789517417721, guid: 89c38e2c53b7d46f68f1d596ea1a1090, type: 3}
   - {fileID: 3621739095085861641, guid: 32d2a83d4ba894266a01f4f4befe64c0, type: 3}
   - {fileID: 5234552597742445527, guid: a538a52fc0ae3418697f8c0e667a644c, type: 3}
@@ -204,8 +252,3 @@ MonoBehaviour:
   - {fileID: 8168083252350892040, guid: 39bcb442cad83498ba7715d9667b23c4, type: 3}
   - {fileID: 3874478401964558686, guid: 8a3757d9c830d463cb7733c44afd32de, type: 3}
   - {fileID: -5107451255126402483, guid: 1ddb38553443244268f85a395c994b18, type: 3}
-  minSize: 0.5
-  maxSize: 2
-  minSpeed: 75
-  maxSpeed: 500
-  maxSpinSpeed: 10

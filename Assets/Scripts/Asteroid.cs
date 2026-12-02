@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
@@ -6,7 +5,6 @@ using Vector3 = UnityEngine.Vector3;
 
 public class Asteroid : MonoBehaviour
 {
-    [SerializeField] private Sprite[] asteroidSprites;
     [SerializeField] private Gradient colorPalette;
 
     [SerializeField] private float minSize = 0.5f;
@@ -22,7 +20,6 @@ public class Asteroid : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        ApplyRandomSprite();
         ApplyRandomColor();
         
         var randomSize = Random.Range(minSize, maxSize);
@@ -50,27 +47,6 @@ public class Asteroid : MonoBehaviour
         
     }
     
-    private void ApplyRandomSprite()
-    {
-        if (asteroidSprites == null || asteroidSprites.Length == 0) {
-            return;
-        }
-        
-        var chosenSprite = asteroidSprites[Random.Range(0, asteroidSprites.Length)];
-        GetComponent<SpriteRenderer>().sprite = chosenSprite;
-
-        if (TryGetComponent<PolygonCollider2D>(out var poly)) {
-            var shapeCount = chosenSprite.GetPhysicsShapeCount();
-            poly.pathCount = shapeCount;
-            var path = new List<Vector2>();
-            for (var i = 0; i < shapeCount; i++) {
-                path.Clear();
-                chosenSprite.GetPhysicsShape(i, path);
-                poly.SetPath(i, path);
-            }
-        }
-    }
-
     private void Reset()
     {
         ApplyDefaultAsteroidPalette();
