@@ -8,16 +8,22 @@ public class Player : MonoBehaviour
     [FormerlySerializedAs("_thrustForce")] [SerializeField] private float thrustForce = 20f;
     [FormerlySerializedAs("_maxSpeed")] [SerializeField] private float maxSpeed = 15f;
 
+    private Animator _animator;
+    private static readonly int IsMovingHash = Animator.StringToHash("isMoving"); 
+    
     private Camera _mainCam;
     private Rigidbody2D _rb;
     private Vector2 _thrustDir;
     private bool _isThrusting;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
+    
+    private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _mainCam = Camera.main;
+
+        if (_animator == null) {
+            _animator = GetComponentInChildren<Animator>();
+        }
     }
 
     // Update is called once per frame
@@ -27,12 +33,16 @@ public class Player : MonoBehaviour
             return;
         }
         
+        // TODO: remove unnecessary animation condition
+        var isMoving = _isThrusting;
+        _animator.SetBool(IsMovingHash, isMoving);
+        
         _isThrusting = Mouse.current.leftButton.isPressed;
         if (!_isThrusting) {
             return;
         }
         
-        Vector2 screenPos = Mouse.current.position.ReadValue();
+        Vector2 screenPos = Mouse.current.position.value;
         Vector2 worldPos = _mainCam.ScreenToWorldPoint(screenPos);
 
         _thrustDir = (worldPos - _rb.position).normalized;
