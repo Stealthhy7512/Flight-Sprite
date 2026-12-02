@@ -73,7 +73,7 @@ public class Asteroid : MonoBehaviour
         gradient.SetKeys(
             new[]
             {
-                new GradientColorKey(new Color(0.48f, 0.49f, 0.51f), 0.00f), // slate grey
+                new GradientColorKey(new Color(0.48f, 0.49f, 0.51f), 0.00f), // slate gray
                 new GradientColorKey(new Color(0.66f, 0.61f, 0.49f), 0.25f), // warm sandstone
                 new GradientColorKey(new Color(0.56f, 0.42f, 0.34f), 0.50f), // rusty iron
                 new GradientColorKey(new Color(0.62f, 0.62f, 0.33f), 0.75f), // dusty ochre
