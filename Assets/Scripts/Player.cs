@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -9,7 +8,7 @@ public class Player : MonoBehaviour
     [FormerlySerializedAs("_maxSpeed")] [SerializeField] private float maxSpeed = 15f;
 
     private Animator _animator;
-    private static readonly int IsMovingHash = Animator.StringToHash("isMoving"); 
+    private static readonly int IsThrustingHash = Animator.StringToHash("isThrusting"); 
     
     private Camera _mainCam;
     private Rigidbody2D _rb;
@@ -33,16 +32,14 @@ public class Player : MonoBehaviour
             return;
         }
         
-        // TODO: remove unnecessary animation condition
-        var isMoving = _isThrusting;
-        _animator.SetBool(IsMovingHash, isMoving);
+        _animator.SetBool(IsThrustingHash, _isThrusting);
         
         _isThrusting = Mouse.current.leftButton.isPressed;
         if (!_isThrusting) {
             return;
         }
         
-        Vector2 screenPos = Mouse.current.position.value;
+        var screenPos = Mouse.current.position.value;
         Vector2 worldPos = _mainCam.ScreenToWorldPoint(screenPos);
 
         _thrustDir = (worldPos - _rb.position).normalized;
@@ -57,7 +54,7 @@ public class Player : MonoBehaviour
         _rb.linearVelocity = Vector2.ClampMagnitude(_rb.linearVelocity, maxSpeed);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D()
     {
         Destroy(gameObject);
     }
