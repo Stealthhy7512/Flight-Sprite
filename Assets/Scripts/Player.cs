@@ -48,6 +48,7 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         if (_isThrusting) {
+            _rb.angularVelocity = 0f;
             transform.up = _thrustDir;
             _rb.AddForce(_thrustDir * thrustForce);
         }
