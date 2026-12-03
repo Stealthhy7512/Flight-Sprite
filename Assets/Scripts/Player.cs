@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
     [FormerlySerializedAs("_thrustForce")] [SerializeField] private float thrustForce = 20f;
     [FormerlySerializedAs("_maxSpeed")] [SerializeField] private float maxSpeed = 15f;
 
+    [SerializeField] private Laser laserPrefab;
+    [SerializeField] private Transform blaster;
+
     private Animator _animator;
     private static readonly int IsThrustingHash = Animator.StringToHash("isThrusting"); 
     
@@ -30,6 +33,10 @@ public class Player : MonoBehaviour
     {
         if (Mouse.current == null) {
             return;
+        }
+
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) {
+            Instantiate(laserPrefab, blaster.position, blaster.rotation);
         }
         
         _animator.SetBool(IsThrustingHash, _isThrusting);
