@@ -169,8 +169,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   thrustForce: 20
   maxSpeed: 15
-  laserPrefab: {fileID: 4869767399892245791, guid: 75b78d0a6a8254e87ab78e59ce157ba7, type: 3}
-  blaster: {fileID: 2107252219}
 --- !u!50 &149211423
 Rigidbody2D:
   serializedVersion: 5
@@ -1437,6 +1435,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2107252219}
+  - component: {fileID: 2107252220}
   m_Layer: 0
   m_Name: Blaster
   m_TagString: Untagged
@@ -1459,6 +1458,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 149211421}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2107252220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107252218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31195e316998c471b8d12bf8d596c43e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Blaster
+  laserPrefab: {fileID: 4869767399892245791, guid: 75b78d0a6a8254e87ab78e59ce157ba7, type: 3}
+  fireRate: 4
 --- !u!1001 &1658607831799328907
 PrefabInstance:
   m_ObjectHideFlags: 0
