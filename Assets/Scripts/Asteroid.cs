@@ -7,6 +7,8 @@ public class Asteroid : MonoBehaviour
 {
     [SerializeField] private Gradient colorPalette;
 
+    [SerializeField] private GameObject[] explosionPrefabs;
+
     [SerializeField] private float minSize = 0.5f;
     [SerializeField] private float maxSize = 2.0f;
 
@@ -16,23 +18,24 @@ public class Asteroid : MonoBehaviour
     [SerializeField] private float maxSpinSpeed = 10f;
     
     private Rigidbody2D _rb;
+    private float _size;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         ApplyRandomColor();
         
-        var randomSize = Random.Range(minSize, maxSize);
+        _size = Random.Range(minSize, maxSize);
         
         var scale = transform.localScale;
         transform.localScale = new Vector3(
-            scale.x * randomSize, 
-            scale.y * randomSize, 
-            scale.z * randomSize
+            scale.x * _size, 
+            scale.y * _size, 
+            scale.z * _size
             );
         
         var randomDir = Random.insideUnitCircle;
-        var randomSpeed = Random.Range(minSpeed, maxSpeed) / randomSize; // larger objects are heavier
+        var randomSpeed = Random.Range(minSpeed, maxSpeed) / _size; // larger objects are heavier
         
         _rb = GetComponent<Rigidbody2D>();
         _rb.AddForce(randomDir * randomSpeed);
@@ -41,10 +44,17 @@ public class Asteroid : MonoBehaviour
         _rb.AddTorque(randomTorque);
     }
 
-    // Update is called once per frame
-    private void Update()
+    public void Explode()
     {
-        
+        var t = Mathf.InverseLerp(minSize, maxSize, _size);
+        var prefab = t switch
+        {
+            < 0.33f => explosionPrefabs[0],
+            < 0.66f => explosionPrefabs[1],
+            _ => explosionPrefabs[2]
+        };
+        Instantiate(prefab, transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
     
     private void Reset()

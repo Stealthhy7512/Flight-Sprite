@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RandomSprite : MonoBehaviour
+public class SpriteRandomizer : MonoBehaviour
 {
     [SerializeField] private Sprite[] sprites;
 

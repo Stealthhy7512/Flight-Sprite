@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   thrustForce: 20
-  maxSpeed: 15
+  maxSpeed: 10
 --- !u!50 &149211423
 Rigidbody2D:
   serializedVersion: 5

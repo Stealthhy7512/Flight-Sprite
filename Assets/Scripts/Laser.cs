@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Laser : MonoBehaviour
 {
-    [SerializeField] private float projectileSpeed = 10f;
+    [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float lifetime = 3f;
 
     private void Start()
@@ -13,9 +13,9 @@ public class Laser : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent<Asteroid>(out Asteroid asteroid)) {
+        if (other.TryGetComponent<Asteroid>(out var asteroid)) {
             Destroy(gameObject);
-            Destroy(asteroid.gameObject);
+            asteroid.Explode();
         }
         if (other.CompareTag("Border")) {
             Destroy(gameObject);

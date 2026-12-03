@@ -226,6 +226,10 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 5
     m_NumAlphaKeys: 2
+  explosionPrefabs:
+  - {fileID: 4687684678997366678, guid: 103343fa41830472faa375102978044f, type: 3}
+  - {fileID: 4814031427094870078, guid: f0a470cc139de4a36886589bca774cb5, type: 3}
+  - {fileID: 5392356190773694981, guid: 99200d256f93f43d899c367f2f03fa9f, type: 3}
   minSize: 0.5
   maxSize: 2
   minSpeed: 75
